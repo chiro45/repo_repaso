@@ -1,5 +1,6 @@
+import type { IGame } from "../types/game";
 
-export const GAMES = [
+export const GAMES :IGame[] = [
   {
     id: 1,
     titulo: "The Legend of Zelda: Breath of the Wild",
