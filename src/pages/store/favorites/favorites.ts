@@ -60,8 +60,8 @@ const renderizarFavoritos = (): void => {
     //   1. Quitamos el juego del localStorage por su id
     //   2. Volvemos a renderizar para que desaparezca de la lista
     card.querySelector(".btn-fav")!.addEventListener("click", () => {
-      quitarFavorito(juego.id);    // Elimina el juego del storage
-      renderizarFavoritos();       // Re-pinta la lista actualizada
+      quitarFavorito(juego.id); // Elimina el juego del storage
+      renderizarFavoritos(); // Re-pinta la lista actualizada
     });
 
     // Insertamos la card en el grid
