@@ -56,7 +56,7 @@ const renderizarJuegos = (busqueda: string = "") => {
         <h3>${juego.titulo}</h3>
         <p>${juego.descripcion}</p>
         <span>${juego.plataforma}- ${juego.anio}</span>
-        <button class="btn-fav">
+        <button class="btn-fav ${esFavorito(juego.id) ? "activo" : ""}">
   ${esFavorito(juego.id) ? "Quitar de favoritos" : "Agregar a favoritos "} 
         </button>
     </div>

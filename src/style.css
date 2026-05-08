@@ -82,3 +82,9 @@ main{
   cursor: pointer;
   font-size: 0.8rem;
 }
+
+.btn-fav.activo{
+  background: #ede9ff;
+  border-color: #6c63ff;
+  color: #6c63ff;
+}

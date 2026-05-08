@@ -14,8 +14,8 @@ const renderizarJuegos = () => {
         <h3>${juego.titulo}</h3>
         <p>${juego.descripcion}</p>
         <span>${juego.plataforma}- ${juego.anio}</span>
-        <button class="btn-fav">
-            Agregar a favoritos 
+        <button class="btn-fav activo">
+            Quitar de favoritos 
         </button>
     </div>
     `;
