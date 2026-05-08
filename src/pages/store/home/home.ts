@@ -1,24 +1,51 @@
 import { GAMES } from "../../../data/data";
 import type { IGame } from "../../../types/game";
 
+import {
+  getFavoritos,
+  guardarFavorito,
+  quitarFavorito,
+} from "../../../utils/localStorage";
+
+const actualizarContador = () => {
+  const contador = document.getElementById("contador");
+  const cantidad = getFavoritos() as IGame[];
+
+  if (cantidad) contador!.textContent = `${cantidad.length}`;
+};
+
 const toggleFavorito = (juego: IGame) => {
   //agregar al local storage y por ende a favoritos a nuestro juego
-  const favoritos = localStorage.getItem("JUEGOS");
+  const favoritos = getFavoritos() as IGame[];
 
-  const parse: IGame[] = JSON.parse(favoritos!) || [];
-  const existe = parse.some((game) => game.id === juego.id); //si existe da true si no da false
+  const existe = favoritos.some((game) => game.id === juego.id); //si existe da true si no da false
+
   if (!existe) {
-    localStorage.setItem("JUEGOS", JSON.stringify([...parse,juego]));
+    guardarFavorito([...favoritos, juego]);
   } else {
-    const filter = parse.filter((el) => el.id !== juego.id);
-    localStorage.setItem("JUEGOS", JSON.stringify(filter));
+    quitarFavorito(juego.id);
+  }
+  actualizarContador();
+  renderizarJuegos();
+};
+
+const esFavorito = (id: number) => {
+  const favoritos = getFavoritos() as IGame[];
+  const existe = favoritos.some((game) => game.id === id); //si existe da true si no da false
+
+  if (existe) {
+    return true;
+  } else {
+    return false;
   }
 };
 
-const renderizarJuegos = () => {
-  const grid = document.getElementById("grid");
+const renderizarJuegos = (busqueda: string = "") => {
+  const juegos = GAMES.filter((juego) => juego.titulo.includes(busqueda));
 
-  const juegos = GAMES;
+  const grid = document.getElementById("grid") as HTMLDivElement;
+
+  grid.innerHTML = "";
 
   juegos.forEach((juego) => {
     const card = document.createElement("div");
@@ -30,7 +57,7 @@ const renderizarJuegos = () => {
         <p>${juego.descripcion}</p>
         <span>${juego.plataforma}- ${juego.anio}</span>
         <button class="btn-fav">
-            Agregar a favoritos 
+  ${esFavorito(juego.id) ? "Quitar de favoritos" : "Agregar a favoritos "} 
         </button>
     </div>
     `;
@@ -43,4 +70,11 @@ const renderizarJuegos = () => {
   });
 };
 
+const input = document.getElementById("busqueda") as HTMLInputElement;
+input?.addEventListener("input", (e: InputEvent) => {
+  const busqueda = e.target.value.toLowerCase();
+  renderizarJuegos(busqueda);
+});
+
 renderizarJuegos();
+actualizarContador();
