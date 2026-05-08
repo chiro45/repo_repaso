@@ -39,3 +39,46 @@ main{
   gap: 1rem;
   padding: 1.5rem;
 }
+
+.card{
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card img{
+  width: 100%;
+  aspect-ratio: 3/4;
+  object-fit: cover;
+}
+
+.card-info{
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.card-info h3{
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+
+.card-info p{
+  font-size: 0.78rem;
+  color: #888;
+}
+
+.btn-fav{
+  padding: 0.35rem 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
