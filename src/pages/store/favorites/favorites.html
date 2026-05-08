@@ -1,20 +1,36 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../../../style.css">
-    <title>Favoritos - Game Library</title>
-</head>
-<body>
+<!doctype html>
+<!--
+  favorites.html — Página de favoritos
+  =====================================
+  Estructura HTML de la vista de favoritos guardados.
+  Al igual que home.html, el contenido dinámico (las cards)
+  es generado por favorites.ts; el HTML solo define el esqueleto.
+-->
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Favoritos — Game Library</title>
+    <!-- Usamos el mismo CSS que el resto de la app -->
+    <link rel="stylesheet" href="../../../style.css" />
+  </head>
+  <body>
     <header>
         <h1>Mis favoritos</h1>
+        <!-- Enlace para volver al catálogo principal -->
         <a href="/src/pages/store/home/home.html">
             Volver al catalogo
         </a>
     </header>
 
+    <!--
+      Contenedor del grid de favoritos.
+      favorites.ts lo llena con las cards de los juegos guardados,
+      o muestra un mensaje si la lista está vacía.
+    -->
     <main id="grid"></main>
+
+    <!-- Script con la lógica de esta página -->
     <script type="module" src="./favorites.ts"></script>
-</body>
+  </body>
 </html>

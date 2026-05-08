@@ -1,6 +1,22 @@
+// ============================================================
+// DATOS — src/data/data.ts
+// ============================================================
+// Este archivo centraliza todos los datos de la aplicación.
+// En un proyecto real estos datos vendrían de una API o base de
+// datos; acá los "hardcodeamos" para simplificar.
+// ============================================================
+
+// Importamos la interface IGame para que TypeScript pueda
+// validar que cada objeto del array tenga exactamente las
+// propiedades correctas con sus tipos correspondientes.
 import type { IGame } from "../types/game";
 
-export const GAMES :IGame[] = [
+// Constante exportada: el "export" permite que otros archivos
+// puedan importar y usar esta lista de juegos.
+// IGame[] significa "array de objetos que cumplan la interfaz IGame".
+// Al usar la constante en MAYÚSCULAS indicamos que nunca cambia
+// (convención para valores constantes / estáticos).
+export const GAMES: IGame[] = [
   {
     id: 1,
     titulo: "The Legend of Zelda: Breath of the Wild",

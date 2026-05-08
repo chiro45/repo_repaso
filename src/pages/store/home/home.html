@@ -1,21 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../../../style.css">
-    <title>Document</title>
-</head>
-<body>
+<!doctype html>
+<!--
+  home.html — Página principal: catálogo de juegos
+  =================================================
+  Estructura HTML de la vista del catálogo.
+  El contenido dinámico (las cards) se inyecta desde home.ts
+  usando JavaScript; el HTML solo define el esqueleto de la página.
+-->
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Hace que la página sea responsive en dispositivos móviles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Game Library</title>
+    <!-- Vinculamos la hoja de estilos global -->
+    <link rel="stylesheet" href="../../../style.css" />
+  </head>
+  <body>
     <header>
-        <h1>Game Library</h1>
-        <input type="text" id="busqueda" placeholder="Buscar por nombre...">
-        <a href="/src/pages/store/favorites/favorites.html" id="link-favoritos">Favoritos <span id="contador">0</span></a>
+      <h1>Game Library</h1>
+
+      <!--
+        Input de búsqueda.
+        El id="busqueda" es usado por home.ts para leer el valor
+        y filtrar los juegos en tiempo real.
+      -->
+      <input type="text" id="busqueda" placeholder="Buscar por nombre..." />
+
+      <!--
+        Enlace a la página de favoritos.
+        El <span id="contador"> es actualizado dinámicamente por home.ts
+        para mostrar cuántos juegos tiene el usuario en favoritos.
+      -->
+      <a href="/src/pages/store/favorites/favorites.html" id="link-favoritos">
+        Favoritos (<span id="contador">0</span>)
+      </a>
     </header>
 
-    <main id="grid">
-        
-    </main>
+    <!--
+      Contenedor principal del grid de cards.
+      Empieza vacío; home.ts lo llena con las tarjetas de cada juego.
+    -->
+    <main id="grid"></main>
+
+    <!--
+      type="module" permite usar import/export de ES Modules en el script.
+      Vite se encarga de procesar el archivo .ts y convertirlo a JS.
+    -->
     <script type="module" src="./home.ts"></script>
-</body>
+  </body>
 </html>

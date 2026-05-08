@@ -1,4 +1,14 @@
 <!doctype html>
+<!--
+  index.html — Punto de entrada de la aplicación
+  ================================================
+  Este archivo es el primero que carga Vite cuando arrancamos el proyecto.
+  Su única función es redirigir automáticamente a la página principal
+  (home.html) usando JavaScript.
+
+  En una SPA (Single Page Application) real habría un sistema de
+  routing más sofisticado, pero este redirect simple cumple el propósito.
+-->
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -8,6 +18,7 @@
   </head>
   <body>
     <script>
+      <!-- Redirigimos al usuario a la página principal del catálogo -->
       window.location.href = 'src/pages/store/home/home.html'
     </script>
   </body>
